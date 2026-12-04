@@ -1,0 +1,20 @@
+# Build outputs from analysis/poc (Makefile)
+analysis/bin/
+analysis/poc/payload.exe
+analysis/poc/payload.h
+
+# Compiled / linked binaries and intermediates
+*.exe
+*.o
+*.obj
+*.dll
+*.lib
+
+# PoC runtime artifacts
+backup/
+analysis/poc/backup/
+hive.bin
+
+# Keep the vulnerable driver tracked (it is evidence, not a build output)
+!DVDFAB.SYS
+!*.sys

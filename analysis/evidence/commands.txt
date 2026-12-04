@@ -1,0 +1,14 @@
+# Run from the project root; static analysis only, the driver was never loaded.
+md5sum 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+sha256sum 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+rabin2 -I 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+rabin2 -i 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+rabin2 -S 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+rabin2 -zz 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS | grep -ia device
+strings -el 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+r2 -q -c 'aaa; axt @ sym.imp.ntoskrnl.exe_IoCreateDevice; axt @ sym.imp.ntoskrnl.exe_ZwCreateFile; axt @ sym.imp.ntoskrnl.exe_ZwWriteFile; axt @ sym.imp.ntoskrnl.exe_ObReferenceObjectByHandle; axt @ sym.imp.ntoskrnl.exe_MmProbeAndLockPages' 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+r2 -q -c 'aaa; pdf @ entry0; pdf @ fcn.14000566c' 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+r2 -q -c 'aaa; af @ 0x1400045e0; pdf @ 0x1400045e0; af @ 0x140004630; pdf @ 0x140004630' 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+r2 -q -c 'aaa; pdf @ fcn.1400060e4; pdf @ fcn.14000787c; pdf @ fcn.1400062dc' 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+r2 -q -c 'aaa; af @ 0x1400061c0; pdf @ 0x1400061c0; pdf @ fcn.14000604c; pdf @ fcn.140005b84; pdf @ fcn.140007390; pdf @ fcn.140005d28; pdf @ fcn.1400070c4' 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS
+r2 -q -c 'aaa; pd 50 @ 0x1400062fc; px 16 @ 0x14000c4c0; pd 12 @ 0x140004cb0; pd 30 @ 0x140004eb0' 075793e4fd36666a9fabd067f923424e/DVDFAB.SYS

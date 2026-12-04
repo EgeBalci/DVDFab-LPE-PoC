@@ -1,0 +1,13 @@
+ioctl_hex,device_type,function,method,access,dispatch_va,handler_va,input_contract,output_contract,handle_reachability,authorization,dangerous_sinks,classification,confidence
+0x222000,0x22,0x800,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x1400047dc,in==4,out==4 (word 2 written),Likely low-privilege,none,none,Informational,High
+0x222004,0x22,0x801,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x1400060e4,in==8 (HANDLE),out==0,Likely low-privilege,none,ObReferenceObjectByHandle(KernelMode; no type); PsCreateSystemThread; premature ObfDereferenceObject,Medium (UAF/DoS),Medium
+0x222008,0x22,0x802,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x140005b84,in==0,out==0xC,Likely low-privilege,none,none (reads config globals),Informational,High
+0x22200c,0x22,0x803,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x140007390,in==0xC,out==0,Likely low-privilege,none,none (writes config globals),Low,High
+0x222010,0x22,0x804,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x14000787c,in==0x10 (QWORD handle; 2 bytes),out==0,Likely low-privilege,none,ZwReadFile/ZwWriteFile on caller-selected kernel handle (0x28 bytes at offset 0),High (integrity/DoS),Medium
+0x222014,0x22,0x805,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x140005d28,in>=0xC (count unbounded vs length),out==4,Likely low-privilege,none,OOB read of SystemBuffer; ZwQueryObject on kernel handles,Medium,High
+0x222018,0x22,0x806,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x1400062dc,in>=0xC (Access; Share; DriveLetter),out==8 (HANDLE),Likely low-privilege,none,ZwCreateFile KernelMode without OBJ_FORCE_ACCESS_CHECK/OBJ_KERNEL_HANDLE; handle returned to user,Critical,High
+0x22201c,0x22,0x807,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x1400070c4,in==0x144 (Count; entries),out==0,Likely low-privilege,none,memcpy(.data 0x140013144; buf+4; Count*16) unbounded,High,High
+0x222020,0x22,0x808,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x14000604c,in==8 (op; PID),out==0,Likely low-privilege,none,none (bounded 20-entry list),Informational,High
+0x222080,0x22,0x820,METHOD_BUFFERED,FILE_ANY_ACCESS,0x140004630,0x1400079bc,filter device only,filter device only,Requires optical drive stack,unknown,not assessed,Unknown,Low
+0x4d004,0x4,0x401,METHOD_BUFFERED,FILE_READ|WRITE,0x140004630,0x1400063dc,SCSI_PASS_THROUGH,filter device only,Requires optical drive stack,unknown,lower-device forwarding,Unknown,Low
+0x4d014,0x4,0x405,METHOD_BUFFERED,FILE_READ|WRITE,0x140004630,0x1400049ce,SCSI_PASS_THROUGH_DIRECT (DataBuffer pointer),filter device only,Requires optical drive stack,unknown,MmProbeAndLockPages(KernelMode) on caller pointer,Unknown (hardware dependent),Low
